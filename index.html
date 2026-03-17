@@ -1,0 +1,695 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Tojotiana Ursul Maurice RAJAONARIVONY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg:#0d0f14; --surface:#151820; --card:#1c2030;
+      --gold:#c9a84c; --gold-light:#e8c96a; --gold-dim:rgba(201,168,76,0.15);
+      --text:#f0ede6; --muted:#8a8fa0; --border:rgba(201,168,76,0.2);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;} html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+    .cursor{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;}
+    .cursor-follower{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transition:all 0.15s ease;opacity:0.6;}
+    ::-webkit-scrollbar{width:4px;} ::-webkit-scrollbar-track{background:var(--bg);} ::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+    nav{position:fixed;top:0;width:100%;z-index:1000;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(13,15,20,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all 0.3s;}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);text-decoration:none;letter-spacing:2px;}
+    .nav-logo span{color:var(--text);}
+    .nav-links{display:flex;gap:36px;list-style:none;}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s;position:relative;}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s;}
+    .nav-links a:hover{color:var(--gold);} .nav-links a:hover::after{width:100%;}
+    .nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold)!important;padding:8px 22px;border-radius:2px;transition:all 0.3s!important;}
+    .nav-cta:hover{background:var(--gold)!important;color:var(--bg)!important;} .nav-cta::after{display:none!important;}
+    #hero{min-height:100vh;display:flex;align-items:center;padding:120px 60px 60px;position:relative;overflow:hidden;}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 70% 50%,rgba(201,168,76,0.06) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 20% 80%,rgba(42,100,150,0.08) 0%,transparent 60%);}
+    .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px;}
+    .hero-content{position:relative;z-index:2;max-width:700px;}
+    .hero-badge{display:inline-flex;align-items:center;gap:10px;background:var(--gold-dim);border:1px solid var(--border);color:var(--gold);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border-radius:2px;margin-bottom:30px;animation:fadeInUp 0.8s ease both;}
+    .hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:900;line-height:1.05;margin-bottom:20px;animation:fadeInUp 0.8s 0.15s ease both;}
+    .hero-name .gold{color:var(--gold);}
+    .hero-title{font-size:1.1rem;color:var(--muted);font-weight:300;letter-spacing:1px;margin-bottom:30px;animation:fadeInUp 0.8s 0.25s ease both;}
+    .hero-desc{font-size:1rem;line-height:1.8;color:#b0b4c4;max-width:500px;margin-bottom:46px;animation:fadeInUp 0.8s 0.35s ease both;}
+    .hero-btns{display:flex;gap:16px;flex-wrap:wrap;animation:fadeInUp 0.8s 0.45s ease both;}
+    .btn-primary{background:var(--gold);color:var(--bg);padding:14px 34px;text-decoration:none;font-weight:600;font-size:0.85rem;letter-spacing:1px;border-radius:2px;transition:all 0.3s;display:inline-flex;align-items:center;gap:10px;}
+    .btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+    .btn-secondary{border:1px solid var(--border);color:var(--text);padding:14px 34px;text-decoration:none;font-weight:500;font-size:0.85rem;letter-spacing:1px;border-radius:2px;transition:all 0.3s;display:inline-flex;align-items:center;gap:10px;}
+    .btn-secondary:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+    .hero-stats{position:absolute;right:60px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:30px;animation:fadeInRight 1s 0.5s ease both;}
+    .stat-item{text-align:right;padding-right:20px;border-right:2px solid var(--border);}
+    .stat-number{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--gold);font-weight:700;line-height:1;}
+    .stat-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;}
+    .scroll-indicator{position:absolute;bottom:40px;left:60px;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;animation:fadeInUp 1s 0.8s ease both;}
+    .scroll-line{width:50px;height:1px;background:linear-gradient(to right,transparent,var(--gold));}
+    section{padding:100px 60px;}
+    .section-label{font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:12px;}
+    .section-label::before{content:'';width:30px;height:1px;background:var(--gold);}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:700;line-height:1.2;margin-bottom:16px;}
+    .section-subtitle{color:var(--muted);font-size:1rem;line-height:1.7;max-width:550px;margin-bottom:60px;}
+    .divider{width:60px;height:2px;background:linear-gradient(to right,var(--gold),transparent);margin:20px 0 50px;}
+    #apropos{background:var(--surface);}
+    .apropos-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+    .apropos-image-wrapper{position:relative;}
+    .apropos-image{width:100%;aspect-ratio:3/4;background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative;}
+    .apropos-image::before{content:'';position:absolute;top:14px;left:14px;right:-14px;bottom:-14px;border:1px solid var(--border);border-radius:4px;z-index:-1;}
+    .apropos-image-placeholder{font-size:5rem;color:var(--gold);opacity:0.3;}
+    .apropos-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);color:var(--bg);padding:16px 22px;border-radius:4px;text-align:center;}
+    .apropos-badge .num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;line-height:1;}
+    .apropos-badge .lab{font-size:0.7rem;font-weight:600;letter-spacing:1px;margin-top:4px;}
+    .apropos-text p{color:#b0b4c4;font-size:1rem;line-height:1.9;margin-bottom:20px;}
+    .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;}
+    .info-item{background:var(--card);border:1px solid var(--border);padding:14px 18px;border-radius:4px;}
+    .info-item .key{font-size:0.7rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+    .info-item .val{font-size:0.9rem;color:var(--text);font-weight:500;}
+    #competences{background:var(--bg);}
+    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .skill-card{background:var(--card);border:1px solid var(--border);padding:30px;border-radius:4px;transition:all 0.3s;position:relative;overflow:hidden;}
+    .skill-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--gold);transform:scaleY(0);transition:transform 0.3s;}
+    .skill-card:hover{transform:translateY(-4px);border-color:var(--gold);} .skill-card:hover::before{transform:scaleY(1);}
+    .skill-icon{font-size:2rem;color:var(--gold);margin-bottom:16px;}
+    .skill-name{font-weight:600;font-size:1rem;margin-bottom:8px;}
+    .skill-desc{font-size:0.85rem;color:var(--muted);line-height:1.6;}
+    .skill-bar-wrapper{margin-top:16px;background:rgba(255,255,255,0.05);height:3px;border-radius:2px;overflow:hidden;}
+    .skill-bar{height:100%;background:linear-gradient(to right,var(--gold),var(--gold-light));border-radius:2px;transition:width 1.5s ease;}
+    .logiciels-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+    .logiciel-badge{background:var(--card);border:1px solid var(--border);color:var(--text);padding:8px 18px;border-radius:2px;font-size:0.82rem;transition:all 0.3s;}
+    .logiciel-badge:hover{border-color:var(--gold);color:var(--gold);}
+    #portfolio{background:var(--surface);}
+    .filter-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+    .filter-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 20px;border-radius:2px;cursor:pointer;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;transition:all 0.3s;font-family:'DM Sans',sans-serif;}
+    .filter-btn.active,.filter-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--bg);}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .project-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+    .project-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+    .project-thumb{height:200px;background:var(--bg);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+    .project-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,0.6));}
+    .project-tag{position:absolute;top:14px;left:14px;background:var(--gold);color:var(--bg);font-size:0.65rem;padding:4px 10px;border-radius:2px;font-weight:600;letter-spacing:1px;text-transform:uppercase;z-index:1;}
+    .project-info{padding:22px;}
+    .project-info h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:8px;}
+    .project-info p{font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+    .project-meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:14px;font-size:0.75rem;color:var(--muted);}
+    #galerie{background:var(--bg);}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px;}
+    .gallery-item{background:var(--card);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative;}
+    .gallery-item:hover{border-color:var(--gold);}
+    .gallery-item .overlay{position:absolute;inset:0;background:rgba(201,168,76,0.1);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;}
+    .gallery-item:hover .overlay{opacity:1;}
+    .gallery-overlay-icon{font-size:1.5rem;color:var(--gold);}
+    #cv{background:var(--surface);}
+    .cv-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+    .cv-column h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold);margin-bottom:30px;display:flex;align-items:center;gap:10px;}
+    .timeline{position:relative;}
+    .timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:1px;background:var(--border);}
+    .timeline-item{padding-left:40px;padding-bottom:36px;position:relative;}
+    .timeline-dot{position:absolute;left:6px;top:4px;width:13px;height:13px;background:var(--gold);border-radius:50%;border:2px solid var(--bg);}
+    .timeline-date{font-size:0.72rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+    .timeline-title{font-weight:600;font-size:0.95rem;margin-bottom:4px;}
+    .timeline-sub{font-size:0.82rem;color:var(--muted);margin-bottom:8px;font-style:italic;}
+    .timeline-desc{font-size:0.83rem;color:#8a8fa0;line-height:1.6;}
+    #services{background:var(--bg);}
+    .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .service-card{border:1px solid var(--border);padding:40px 30px;border-radius:4px;text-align:center;transition:all 0.3s;background:var(--card);}
+    .service-card:hover{border-color:var(--gold);transform:translateY(-6px);}
+    .service-icon{font-size:2.4rem;color:var(--muted);margin-bottom:20px;transition:color 0.3s;}
+    .service-card:hover .service-icon{color:var(--gold);}
+    .service-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:12px;}
+    .service-card p{font-size:0.85rem;color:var(--muted);line-height:1.7;}
+    #contact{background:var(--surface);}
+    .contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;}
+    .contact-info h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:20px;}
+    .contact-info p{color:var(--muted);line-height:1.8;margin-bottom:36px;}
+    .contact-items{display:flex;flex-direction:column;gap:20px;}
+    .contact-item{display:flex;align-items:center;gap:16px;}
+    .contact-item-icon{width:44px;height:44px;background:var(--gold-dim);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--gold);flex-shrink:0;}
+    .contact-item-text .label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+    .contact-item-text .val{font-size:0.92rem;color:var(--text);font-weight:500;}
+    .social-links{display:flex;gap:12px;margin-top:36px;}
+    .social-link{width:44px;height:44px;background:var(--card);border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-decoration:none;font-size:1rem;transition:all 0.3s;}
+    .social-link:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px);}
+    .contact-form{background:var(--card);border:1px solid var(--border);padding:40px;border-radius:4px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .form-group{margin-bottom:20px;}
+    .form-group label{display:block;font-size:0.72rem;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;}
+    .form-group input,.form-group textarea,.form-group select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:2px;font-family:'DM Sans',sans-serif;font-size:0.9rem;transition:border-color 0.3s;outline:none;}
+    .form-group input:focus,.form-group textarea:focus{border-color:var(--gold);}
+    .form-group textarea{resize:vertical;min-height:120px;}
+    .form-group select option{background:var(--card);}
+    .btn-submit{width:100%;background:var(--gold);color:var(--bg);border:none;padding:15px;font-size:0.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:2px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:10px;}
+    .btn-submit:hover{background:var(--gold-light);transform:translateY(-2px);}
+    footer{background:var(--bg);border-top:1px solid var(--border);padding:40px 60px;display:flex;justify-content:space-between;align-items:center;}
+    .footer-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.2rem;}
+    .footer-copy{color:var(--muted);font-size:0.8rem;}
+    .footer-links{display:flex;gap:24px;}
+    .footer-links a{color:var(--muted);text-decoration:none;font-size:0.8rem;transition:color 0.3s;}
+    .footer-links a:hover{color:var(--gold);}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes fadeInRight{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+    .reveal{opacity:0;transform:translateY(30px);transition:all 0.7s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    @media(max-width:900px){
+      nav{padding:16px 24px;} .nav-links{display:none;}
+      section{padding:70px 24px;} #hero{padding:100px 24px 60px;}
+      .hero-stats{display:none;}
+      .apropos-grid,.cv-layout,.contact-layout{grid-template-columns:1fr;}
+      .skills-grid,.services-grid{grid-template-columns:1fr 1fr;}
+      .portfolio-grid{grid-template-columns:1fr 1fr;}
+      .gallery-grid{grid-template-columns:1fr 1fr;}
+      footer{flex-direction:column;gap:20px;text-align:center;}
+    }
+    @media(max-width:600px){
+      .skills-grid,.services-grid,.portfolio-grid{grid-template-columns:1fr;}
+      .form-row{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Bâtiment et Travaux Publics<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#apropos">À Propos</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-hard-hat"></i>
+        Étudiant en Bâtiment &amp; Travaux Publics
+      </div>
+      <h1 class="hero-name">
+        Tojotiana Ursul Maurice<br/><span class="gold">RAJAONARIVONY</span>
+      </h1>
+      <p class="hero-title">Ingénierie Civile · Conception · Construction</p>
+      <p class="hero-desc">Passionné par l'architecture et la construction, je mets mes compétences techniques au service de projets ambitieux. Rigoureux, créatif et engagé pour l'excellence.</p>
+      <div class="hero-btns">
+        <a href="#portfolio" class="btn-primary"><i class="fas fa-folder-open"></i> Voir mes projets</a>
+        <a href="#contact" class="btn-secondary"><i class="fas fa-paper-plane"></i> Me contacter</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      
+        <div class="stat-item">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Années d'études</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">8+</div>
+            <div class="stat-label">Projets réalisés</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">5+</div>
+            <div class="stat-label">Logiciels maîtrisés</div>
+        </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div> Défiler
+    </div>
+  </section>
+
+  <!-- A PROPOS -->
+  <section id="apropos">
+    <div class="section-label">Qui suis-je</div>
+    <div class="apropos-grid">
+      <div class="apropos-image-wrapper">
+        <div class="apropos-image">
+          <img src="imagesphoto.jpg" alt="Photo de profil" style="width:100%;height:100%;object-fit:cover;border-radius:4px;"/>
+        </div>
+        <div class="apropos-badge">
+          <div class="num">2024</div>
+          <div class="lab">Diplôme prévu</div>
+        </div>
+      </div>
+      <div class="apropos-text">
+        <div class="section-title">Bâtisseur de demain,<br/>étudiant aujourd'hui</div>
+        <div class="divider"></div>
+        <p>Passionné par l'architecture et la construction, je mets mes compétences techniques au service de projets ambitieux. Rigoureux, créatif et engagé pour l'excellence.</p>
+        <div class="info-grid">
+          <div class="info-item"><div class="key">Prénoms</div><div class="val">Tojotiana Ursul Maurice</div></div>
+          <div class="info-item"><div class="key">Nom</div><div class="val">RAJAONARIVONY</div></div>
+          <div class="info-item"><div class="key">Formation</div><div class="val">Licence BTP</div></div>
+          <div class="info-item"><div class="key">Université</div><div class="val">Université de Vakinankaratra</div></div>
+          <div class="info-item"><div class="key">Ville</div><div class="val">Antsirabe, VAKINANKARATRA</div></div>
+          <div class="info-item"><div class="key">Disponibilité</div><div class="val">Stage / Alternance</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCES -->
+  <section id="competences">
+    <div class="section-label">Expertise</div>
+    <div class="section-title">Mes Compétences</div>
+    <div class="section-subtitle">Des compétences techniques et pratiques acquises tout au long de ma formation.</div>
+    <div class="skills-grid">
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-drafting-compass"></i></div>
+            <div class="skill-name">Dessin Technique & DAO</div>
+            <div class="skill-desc">Plans architecturaux, coupes, façades. Maîtrise d'AutoCAD et des normes de représentation.</div>
+            <div class="skill-bar-wrapper">
+                <div class="skill-bar" style="width:85%"></div>
+            </div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-calculator"></i></div>
+            <div class="skill-name">Calcul de Structure</div>
+            <div class="skill-desc">Résistance des matériaux, dimensionnement béton armé, charpente métallique, charpente en bois</div>            <div class="skill-bar-wrapper">
+                <div class="skill-bar" style="width:78%"></div>
+            </div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-hard-hat"></i></div>
+            <div class="skill-name">Gestion de Chantier</div>
+            <div class="skill-desc">Planification, suivi d'exécution, coordination des équipes et respect des délais.</div>
+            <div class="skill-bar-wrapper">
+                <div class="skill-bar" style="width:72%"></div>
+            </div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-road"></i></div>
+            <div class="skill-name">Voirie & Réseaux</div>
+            <div class="skill-desc">Conception de voies, réseaux d'assainissement, études hydrauliques.</div>
+            <div class="skill-bar-wrapper">
+                <div class="skill-bar" style="width:70%"></div>
+            </div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-cube"></i></div>
+            <div class="skill-name">Modélisation 3D / BIM</div>
+            <div class="skill-desc">Maquette numérique BIM, modélisation 3D avec SketchUp et ArchiCad.</div>
+            <div class="skill-bar-wrapper">
+                <div class="skill-bar" style="width:65%"></div>
+            </div>
+        </div>
+        <div class="skill-card reveal">
+            <div class="skill-icon"><i class="fas fa-leaf"></i></div>
+            <div class="skill-name">Construction Durable</div>
+            <div class="skill-desc">Matériaux écologiques, efficacité énergétique, normes environnementales.</div>
+            <div class="skill-bar-wrapper">
+                <div class="skill-bar" style="width:60%"></div>
+            </div>
+        </div></div>
+    <div style="margin-top:60px;">
+      <div class="section-label" style="margin-bottom:20px;">Logiciels</div>
+      <div class="logiciels-grid"><span class="logiciel-badge"><i class="fas fa-check" style="color:var(--gold);margin-right:6px;"></i>AutoCAD</span>
+<span class="logiciel-badge"><i class="fas fa-check" style="color:var(--gold);margin-right:6px;"></i>Archicad</span>
+<span class="logiciel-badge"><i class="fas fa-check" style="color:var(--gold);margin-right:6px;"></i>SketchUp</span>
+<span class="logiciel-badge"><i class="fas fa-check" style="color:var(--gold);margin-right:6px;"></i>Robot Structural Analysis</span>
+<span class="logiciel-badge"><i class="fas fa-check" style="color:var(--gold);margin-right:6px;"></i>MS Project</span>
+<span class="logiciel-badge"><i class="fas fa-check" style="color:var(--gold);margin-right:6px;"></i>Excel Avancé/ Word</span>
+<span class="logiciel-badge"><i class="fas fa-check" style="color:var(--gold);margin-right:6px;"></i>QGis</span>
+<span class="logiciel-badge"><i class="fas fa-check" style="color:var(--gold);margin-right:6px;"></i>ArcGis</span>
+</div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-label">Réalisations</div>
+    <div class="section-title">Mon Portfolio</div>
+    <div class="section-subtitle">Projets académiques et personnels réalisés durant ma formation.</div>
+    <div class="filter-btns">
+      <button class="filter-btn active">Tous</button>
+      <button class="filter-btn">Structure</button>
+      <button class="filter-btn">Urbanisme</button>
+      <button class="filter-btn">Voirie</button>
+      <button class="filter-btn">BIM</button>
+    </div>
+    <div class="portfolio-grid">
+        <div class="project-card reveal">
+            <div class="project-thumb" style="overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                <span class="project-tag">Structure</span>
+                <div style="width:100%;height:100%;background-image:url('images/projet1.jpg');background-size:cover;background-position:center;"></div>
+            </div>
+            <div class="project-info">
+                <h3>Habitation R+1 en Béton Armé</h3>
+                <p>Conception et dimensionnement d'une habitation Acoustique.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar" style="color:var(--gold);margin-right:6px;"></i>2024</span>
+                    <a href="#" style="color:var(--gold);text-decoration:none;">
+                        Voir le projet <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card reveal">
+            <div class="project-thumb" style="overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                <span class="project-tag">Voirie</span>
+                <div style="width:100%;height:100%;background-image:url('images/projet2.jpg');background-size:cover;background-position:center;"></div>
+            </div>
+            <div class="project-info">
+                <h3>Projet de Voirie Urbaine</h3>
+                <p>Étude et conception d'un tronçon de route urbaine incluant les réseaux d'assainissement.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar" style="color:var(--gold);margin-right:6px;"></i>2023</span>
+                    <a href="#" style="color:var(--gold);text-decoration:none;">
+                        Voir le projet <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card reveal">
+            <div class="project-thumb" style="overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                <span class="project-tag">BIM</span>
+                <div style="width:100%;height:100%;background-image:url('images/projet3.jpg');background-size:cover;background-position:center;"></div>
+            </div>
+            <div class="project-info">
+                <h3>Maquette BIM — École Primaire</h3>
+                <p>Modélisation 3D complète d'une école avec coordination des différents corps de métier.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar" style="color:var(--gold);margin-right:6px;"></i>2023</span>
+                    <a href="#" style="color:var(--gold);text-decoration:none;">
+                        Voir le projet <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card reveal">
+            <div class="project-thumb" style="overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                <span class="project-tag">Urbanisme</span>
+                <div style="width:100%;height:100%;background-image:url('images/projet4.jpg');background-size:cover;background-position:center;"></div>
+            </div>
+            <div class="project-info">
+                <h3>Plan d'Aménagement Urbain</h3>
+                <p>Étude d'un quartier résidentiel avec plan de masse, espaces verts et circulations.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar" style="color:var(--gold);margin-right:6px;"></i>2025</span>
+                    <a href="#" style="color:var(--gold);text-decoration:none;">
+                        Voir le projet <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card reveal">
+            <div class="project-thumb" style="overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                <span class="project-tag">Structure</span>
+                <div style="width:100%;height:100%;background-image:url('images/projet5.jpg');background-size:cover;background-position:center;"></div>
+            </div>
+            <div class="project-info">
+                <h3>Pont en Béton Précontraint</h3>
+                <p>Calcul et dimensionnement d'un pont de 40m de portée pour trafic lourd.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar" style="color:var(--gold);margin-right:6px;"></i>2026</span>
+                    <a href="#" style="color:var(--gold);text-decoration:none;">
+                        Voir le projet <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="project-card reveal">
+            <div class="project-thumb" style="overflow:hidden;display:flex;align-items:center;justify-content:center;">
+                <span class="project-tag">Structure</span>
+                <div style="width:100%;height:100%;background-image:url('images/projet6.jpg');background-size:cover;background-position:center;"></div>
+            </div>
+            <div class="project-info">
+                <h3>Hangar Charpente Métallique</h3>
+                <p>Conception d'un hangar industriel en acier avec ossature portale et couverture bac acier.</p>
+                <div class="project-meta">
+                    <span><i class="fas fa-calendar" style="color:var(--gold);margin-right:6px;"></i>2023</span>
+                    <a href="#" style="color:var(--gold);text-decoration:none;">
+                        Voir le projet <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div></div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="galerie">
+    <div class="section-label">Visuels</div>
+    <div class="section-title">Galerie</div>
+    <div class="section-subtitle">Photos de chantiers, rendus 3D et plans techniques.</div>
+    <div class="gallery-grid">
+        <div class="gallery-item reveal" style="grid-column:span 2;">
+            <div style="width:100%;height:100%;background-image:url('imagesgalerie1.jpg');background-size:cover;background-position:center;width:100%;height:100%;"></div>
+            <div class="overlay">
+                <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            </div>
+        </div>
+        <div class="gallery-item reveal" style="">
+            <div style="width:100%;height:100%;background-image:url('imagesgalerie2.jpg');background-size:cover;background-position:center;width:100%;height:100%;"></div>
+            <div class="overlay">
+                <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            </div>
+        </div>
+        <div class="gallery-item reveal" style="">
+            <div style="width:100%;height:100%;background-image:url('imagesgalerie3.jpg');background-size:cover;background-position:center;width:100%;height:100%;"></div>
+            <div class="overlay">
+                <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            </div>
+        </div>
+        <div class="gallery-item reveal" style="">
+            <div style="width:100%;height:100%;background-image:url('imagesgalerie4.jpg');background-size:cover;background-position:center;width:100%;height:100%;"></div>
+            <div class="overlay">
+                <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            </div>
+        </div>
+        <div class="gallery-item reveal" style="grid-column:span 2;">
+            <div style="width:100%;height:100%;background-image:url('imagesgalerie5.jpg');background-size:cover;background-position:center;width:100%;height:100%;"></div>
+            <div class="overlay">
+                <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            </div>
+        </div>
+        <div class="gallery-item reveal" style="">
+            <div style="width:100%;height:100%;background-image:url('imagesgalerie6.jpg');background-size:cover;background-position:center;width:100%;height:100%;"></div>
+            <div class="overlay">
+                <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            </div>
+        </div>
+        <div class="gallery-item reveal" style="">
+            <div style="width:100%;height:100%;background-image:url('imagesgalerie7.jpg');background-size:cover;background-position:center;width:100%;height:100%;"></div>
+            <div class="overlay">
+                <i class="fas fa-search-plus gallery-overlay-icon"></i>
+            </div>
+        </div></div>
+  </section>
+
+  <!-- CV -->
+  <section id="cv">
+    <div class="section-label">Parcours</div>
+    <div class="section-title">Mon CV</div>
+    <div class="section-subtitle">Mon parcours académique, mes expériences et mes certifications.</div>
+    <div class="cv-layout">
+      <div class="cv-column">
+        <h3><i class="fas fa-graduation-cap"></i> Formation</h3>
+        <div class="timeline">
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2022 — 2024</div>
+            <div class="timeline-title">Licence en Bâtiment et Travaux Publics — BTP</div>
+            <div class="timeline-sub">Université d'Antananarivo</div>
+            <div class="timeline-desc">Structures, béton armé, voirie, hydraulique, topographie, gestion de chantier.</div>
+        </div>
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2016 — 2020</div>
+            <div class="timeline-title">Baccalauréat Série D</div>
+            <div class="timeline-sub">Lycée André Resampa Antsirabe</div>
+            <div class="timeline-desc">Mention Assez-Bien.</div>
+        </div></div>
+        <h3 style="margin-top:40px;"><i class="fas fa-certificate"></i> Certifications</h3>
+        <div class="timeline">
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2023 — 2024</div>
+            <div class="timeline-title">Formation AutoCAD — Niveau Avancé</div>
+            <div class="timeline-sub">Institut de Formation Technique</div>
+            
+        </div>
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2023</div>
+            <div class="timeline-title">Introduction au BIM avec Revit</div>
+            <div class="timeline-sub">Cours en ligne — Autodesk</div>
+            
+        </div></div>
+      </div>
+      <div class="cv-column">
+        <h3><i class="fas fa-briefcase"></i> Expériences</h3>
+        <div class="timeline">
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date"> 2023</div>
+            <div class="timeline-title">Stage Ouvrier — Chantier BTP</div>
+            <div class="timeline-sub">Entreprise de Construction, Antsirabe</div>
+            <div class="timeline-desc">Suivi de chantier, lecture de plans, coordination avec le chef de chantier.</div>
+        </div>
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2024</div>
+            <div class="timeline-title">Stage d'Observation — Bureau d'Études</div>
+            <div class="timeline-sub"> Antsirabe</div>
+            <div class="timeline-tà la réalisation de notes de calcul et plans d'exécution.</div>
+        </div>
+        <div class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">2025</div>
+            <div class="timeline-title">Projet Tutoré — Pont Piétonnier</div>
+            <div class="timeline-sub">Université, Projet académique</div>
+            <div class="timeline-desc">Conception complète d'un pont piétonnier : étude, calculs, plans et rapport.</div>
+        </div></div>
+        <div style="margin-top:40px;text-align:center;">
+          <a href="fichiersmon-cv.pdf" class="btn-primary" download>
+            <i class="fas fa-download"></i> Télécharger mon CV (PDF)
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-label">Ce que je propose</div>
+    <div class="section-title">Mes Services</div>
+    <div class="section-subtitle">Des prestations adaptées à vos besoins dans le domaine du BTP.</div>
+    <div class="services-grid">
+        <div class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-pencil-ruler"></i></div>
+            <h3>Dessin & Plans Techniques</h3>
+            <p>Réalisation de plans architecturaux, plans d'exécution et détails techniques avec AutoCAD.</p>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-calculator"></i></div>
+            <h3>Notes de Calcul</h3>
+            <p>Dimensionnement d'éléments structuraux : poteaux, poutres, dalles, fondations.</p>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-cube"></i></div>
+            <h3>Modélisation 3D</h3>
+            <p>Création de maquettes 3D de vos projets pour une meilleure visualisation et présentation.</p>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+            <h3>Métrés & Devis</h3>
+            <p>Quantification des matériaux et estimation budgétaire pour vos projets de construction.</p>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-tasks"></i></div>
+            <h3>Planification de Chantier</h3>
+            <p>Élaboration de planning Gantt, suivi d'avancement et gestion des ressources.</p>
+        </div>
+        <div class="service-card reveal">
+            <div class="service-icon"><i class="fas fa-file-alt"></i></div>
+            <h3>Rapports Techniques</h3>
+            <p>Rédaction de rapports d'études, mémoires techniques et dossiers de consultation.</p>
+        </div></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Me Rejoindre</div>
+    <div class="section-title">Contact</div>
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <h3>Parlons de votre projet</h3>
+        <p>Vous avez un projet BTP, une opportunité de stage, ou simplement envie d'échanger ? N'hésitez pas à me contacter !</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-item-text"><div class="label">Localisation</div><div class="val">Antsirabe, VAKINANKARATRA</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-item-text"><div class="label">Email</div><div class="val">rajaonarivonyursu@gmail.com</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+            <div class="contact-item-text"><div class="label">Téléphone</div><div class="val">+261 33 63 554 53 / +261 34 81 697 91</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-linkedin"></i></div>
+            <div class="contact-item-text"><div class="label">LinkedIn</div><div class="val">linkedin.com/in/Tojotiana-Rajaonarivony</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fab fa-facebook"></i></div>
+            <div class="contact-item-text"><div class="label">Facebook</div><div class="val"> Ursul Tojotiana Rajaonarivony</div></div>
+        </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-group"><label>Prénom</label><input type="text" placeholder="Votre prénom"/></div>
+          <div class="form-group"><label>Nom</label><input type="text" placeholder="Votre nom"/></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="votre@email.com"/></div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <select>
+            <option>Proposition de stage</option>
+            <option>Collaboration</option>
+            <option>Projet BTP</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Décrivez votre projet ou demande..."></textarea></div>
+        <button class="btn-submit"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Bâtiment et Travaux Publics<span style="color:var(--text);">.</span></div>
+    <div class="footer-copy">© 2026 Tojotiana Ursul Maurice RAJAONARIVONY — Tous droits réservés</div>
+    <div class="footer-links">
+      <a href="#hero">Accueil</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#cv">CV</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    const follower = document.getElementById('cursorFollower');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX - 5 + 'px';
+      cursor.style.top = e.clientY - 5 + 'px';
+      setTimeout(() => {
+        follower.style.left = e.clientX - 16 + 'px';
+        follower.style.top = e.clientY - 16 + 'px';
+      }, 80);
+    });
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      });
+    }, {threshold: 0.1});
+    reveals.forEach(el => observer.observe(el));
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) { nav.style.padding = '12px 60px'; nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)'; }
+      else { nav.style.padding = '20px 60px'; nav.style.boxShadow = 'none'; }
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
